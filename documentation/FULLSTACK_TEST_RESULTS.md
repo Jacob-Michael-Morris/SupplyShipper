@@ -1,20 +1,10 @@
-# Full-Stack Migration: Test Status
+# SupplyShipper verification report — React rewrite
 
-## Completed in the project-build environment
+- **Backend tests:** 8 passed (`backend/npm test`).
+- **React frontend source & domain tests:** 6 passed (`frontend/npm test`).
+- **React TypeScript/JSX syntax:** 9 source files parsed without errors using TypeScript's compiler API.
+- **Render Blueprint:** parsed and verified to define the React static site and Node/Express API services.
 
-- [x] Frontend is still seven semantic HTML pages with shared CSS and same Figma-based navigation.
-- [x] Frontend build generates `dist/` without external NPM dependencies.
-- [x] Frontend request code and server modules pass `node --check` syntax validation.
-- [x] Six Node automated tests for browser-store REST behavior and page structure pass.
-- [x] Eight Node automated tests for token authentication, validation logic, database schema structure, and sample-data IDs pass.
-- [x] Local static server responds for the Dashboard and Create Item pages using a CLI HTTP client.
-- [x] QA-only mock API responds and denies anonymous record reads (HTTP 401).
+**Not verified yet:** dependency installation, React TypeScript semantic checks with actual React/Vite type packages, Vite production build, browser interactions, and deployed integration with Neon. The npm registry is not accessible from the environment where the rewrite was generated. Do not mark these as completed until validated in a connected environment or in Render's build logs.
 
-## Requires deployed services or an unrestricted browser test environment
-
-- [ ] Install `express`/`pg`, launch the real server, and run migrations against an actual Neon database.
-- [ ] Verify authenticated REST create/update/delete against real PostgreSQL.
-- [ ] Verify the Render frontend and API URLs, CORS, security settings, and database durability after a redeploy.
-- [ ] Repeat the manual browser scenarios and W3C validation after publishing.
-
-**Why pending:** This environment cannot reach the public NPM registry, does not have a Neon database credential, and automated Chromium navigation is blocked by the browser policy. No live database or Render deployment has been claimed as tested.
+Prior W3C HTML validations apply to the earlier seven-file HTML frontend and should not be represented as validations of the React rewrite.

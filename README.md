@@ -1,60 +1,68 @@
-# SupplyShipper — Neon + Render Full-Stack Edition
+# SupplyShipper — React + Express + Neon + Render
 
-This is the CSC670 SupplyShipper site, upgraded from the Module 3 browser-storage demo to a real client/server application, using the same **Neon PostgreSQL + Render** hosting arrangement as SiteTrack.
+SupplyShipper is a CSC670 shipment and inventory management web application.
 
-## Project architecture
+## Architecture
+- **Frontend:** React 19 + TypeScript + Vite, hosted as a static site on Render.
+- **Backend:** Node.js + Express REST API, hosted as a Render Web Service.
+- **Database:** Dedicated PostgreSQL 17 project in Neon (already created separately).
+- **Authentication:** Shared workspace password validated by the API; bearer token retained in browser `sessionStorage`.
+- **Theme:** Light and dark mode saved in browser `localStorage` and applied across routes.
 
-```
-Browser: HTML/CSS/JavaScript pages (7 screens)
-   │  HTTPS; bearer token in tab-scoped sessionStorage
-   ▼
-Render Static Site: supplyshipper-site
-   │  JSON REST API requests
-   ▼
-Render Web Service: Node.js + Express (backend/)
-   │  parameterized SQL over encrypted PostgreSQL connection
-   ▼
-Neon: PostgreSQL (shipments, inventory_items, metadata, sequences)
-```
+The React rewrite retains the approved Figma layout, all seven pages, existing validation and filter rules, record dialogs, and status-aware Dashboard. The database and Express API are deliberately unchanged. There is **no production database connection string** in the repo.
 
-The existing approved seven-page HTML interface is preserved (not rewritten into React). Records now live in PostgreSQL and are shared among signed-in browsers. The selected light/dark theme remains in browser localStorage. Selected attachments record *filenames only*, not actual file uploads.
+## Local setup
 
-The API uses a course-demo **single shared workspace password** and HMAC-signed short-lived bearer tokens; it is not a full multi-user RBAC system. Do not reuse the shared password on another account or put real business data into this demonstration.
+Node.js 22.12+ recommended. Install dependencies on a computer with npm access:
 
-## Project directories
-
-- `frontend/`: Dashboard, Shippers (Create/My/Find), Items (Create/My/Find), assets, CSS, JS, and tests. Build writes `frontend/dist/`.
-- `backend/`: Express API, PostgreSQL integration, schema, demo seed data, and tests.
-- `render.yaml`: Render Blueprint for **two** services, both on Render.
-- `documentation/DEPLOY_NEON_RENDER.md`: Step-by-step cloud deployment instructions.
-- `qa/mock-api.mjs`: Temporary in-memory server for frontend tests only; **never use as production API**.
-
-## Quick local run (requires a Neon database)
-
-1. Create a Neon PostgreSQL project and copy its connection URL containing `sslmode=require`.
-2. Copy `.env.example` to `backend/.env` and edit `DATABASE_URL`, `ADMIN_PASSWORD` (at least 12 characters), and `JWT_SECRET` (at least 32 random characters). Keep `FRONTEND_ORIGIN=http://localhost:4173`, `PORT=4180`.
-3. In a terminal, run `cd backend && npm install && node --env-file=.env src/server.mjs`.
-4. In a second terminal, run `cd frontend && npm run dev` (Node.js 20+ required; no frontend npm dependencies).
-5. Open **http://localhost:4173/**, enter your `ADMIN_PASSWORD`, and explore the seven pages.
-
-On first startup the backend creates the database schema. With `AUTO_SEED=true` it inserts the sample records **once**, leaving future edits intact on restarts. Disable the reset feature on public hosting by using `ALLOW_RESET=false`.
-
-## Commands and validation
-
-```sh
-cd frontend && npm test && npm run build
-cd backend && npm test
+```bash
+cd frontend
+npm install
+cp .env.example .env.local  # Windows: copy .env.example .env.local
+npm run dev
 ```
 
-The API requires `npm install` because it uses `express` and `pg`. This ZIP does not include `node_modules` or any secrets. Full live database/API tests need the Neon connection and a successful dependency installation.
+The frontend runs at http://localhost:4173. In a second terminal:
 
-## Security and data limitations
+```bash
+cd backend
+npm install
+# Set DATABASE_URL, ADMIN_PASSWORD, JWT_SECRET, FRONTEND_ORIGIN in your secure local environment
+npm start
+```
 
-- Database connection string and admin password are stored only as server environment variables.
-- API operations require a signed, expiring access token. Login is rate-limited per instance.
-- Requests use parameterized SQL; the frontend escapes record values inserted into HTML.
-- All changes are shared among signed-in visitors. The app does **not** provide per-user accounts or authorization roles, auditing, backups, real shipment carrier tracking, or file storage.
-- `AUTO_SEED` inserts course sample data on the first launch only. `ALLOW_RESET` defaults to disabled for deployed sites.
-- The theme stays local to the current browser even though records live in Neon.
+A Neon database already exists for this project. Keep its connection string private; the React frontend should never receive it.
 
-**Status:** Code, schema and deployment configuration prepared; **not yet deployed**. To complete Module 4, connect Neon and Render (or follow the deployment guide), create the public services, and record their actual URLs. Do not claim a deployed URL until those external steps succeed.
+## Commands
+
+| Directory | Command | Purpose |
+|---|---|---|
+| frontend | `npm install` | Install React, React DOM, React Router, Vite, and TypeScript |
+| frontend | `npm run dev` | Launch frontend development server |
+| frontend | `npm run build` | Type-check and create deployable `dist/` |
+| frontend | `npm test` | Run source/domain parity checks |
+| backend | `npm test` | Run existing API and database logic tests |
+| backend | `npm start` | Start Express API |
+
+## Deploy to Render
+
+Commit the repository contents (including root `render.yaml`) to GitHub and deploy a Render Blueprint. It defines:
+
+- `supplyshipper-api`: Render Web Service, root directory `backend`.
+- `supplyshipper-site`: Render Static Site, root directory `frontend`.
+
+Configure private backend environment variables: `DATABASE_URL` (Neon), `ADMIN_PASSWORD` (12+ characters), `JWT_SECRET` (generated by Render), `FRONTEND_ORIGIN` (exact public Render static-site origin), `ALLOW_RESET=false`.
+
+Set the **frontend build-time** variable `VITE_API_BASE_URL` to the public API Render URL (e.g., `https://<api-service>.onrender.com`). No backend credentials belong in `VITE_*` variables. Render has a SPA rewrite to `/index.html` so direct links to all seven routes work.
+
+The site uses seven clean React routes (`/`, `/shippers`, `/shippers/new`, `/shippers/find`, `/items`, `/items/new`, `/items/find`). Legacy `.html` URLs redirect to their new counterparts for compatibility. There is only one physical `index.html`. W3C HTML validation of the previous Module 3 implementation does not automatically validate React's rendered output.
+
+## Testing and important limitations
+
+- New React/domain structural tests can run without installing npm packages (`npm test` in `frontend`).
+- Full TypeScript/Vite build requires `npm install` and npm registry access (not available in the generation environment).
+- Confirm live API integration, form submissions, shared-data persistence, and production theme behavior after installing dependencies and deploying.
+- Attachments record **filenames only**; no file content is uploaded.
+- Public anonymous visitors cannot edit the database; login is required.
+- Shared demo password is intentionally simple for course scope, not production multi-user identity management.
+- Do not add a public data reset without explicitly deciding to enable it.
