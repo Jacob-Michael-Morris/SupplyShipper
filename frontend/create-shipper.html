@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SupplyShipper is a demonstration website for managing shipments and stored inventory.">
+  <meta name="theme-color" content="#173354">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="js/theme.js"></script>
+  <script src="js/config.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Create a Shipper | SupplyShipper</title>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="create-shipper" data-group="Shippers">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SupplyShipper homepage">
+      <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M16 2 29 9v14L16 30 3 23V9zM3 9l13 7 13-7M16 16v14M10 5l13 8"/></svg>
+      <span>Supply<span class="brand-accent">Shipper</span></span>
+    </a>
+    <div class="header-end"><span class="top-context">CSC670 &nbsp;·&nbsp; Demo workspace</span><button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="Switch to dark mode"></button></div>
+  </header>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="hero-copy"><h1 id="page-title">Create a Shipper</h1><p>Prepare shipping details and register a new shipper.</p></div>
+    <img src="assets/warehouse.svg" alt="" class="hero-art" width="420" height="160">
+  </section>
+  <nav class="primary-nav" aria-label="Main navigation" id="primary-nav">
+    <div class="primary-nav-inner">
+      <a class="primary-link" href="index.html"  data-link="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Dashboard</a>
+      <a class="primary-link current" href="my-shippers.html" aria-current="page" data-link="shippers"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="13" height="12" rx="1"/><path d="M15 9h4l3 4v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>Shippers</a>
+      <a class="primary-link" href="my-items.html"  data-link="items"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 10 5.5v9L12 22 2 16.5v-9zM2 7.5 12 13l10-5.5M12 13v9"/></svg>Items</a>
+    </div>
+    <span class="nav-end">Shipment &amp; Inventory Management</span>
+  </nav>
+  <nav class="subnav" aria-label="Shippers page navigation" id="subnav"></nav>
+  <main id="main-content" tabindex="-1" class="app-main" aria-live="off"></main>
+  <footer class="site-footer">
+    <span>SupplyShipper &nbsp;·&nbsp; CSC670 &nbsp;·&nbsp; Shared records are stored in Neon PostgreSQL.</span>
+    <button id="reset-data" class="footer-action" type="button" hidden>Reset sample data</button>
+  </footer>
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" aria-live="polite" role="status" hidden></div>
+</body>
+</html>

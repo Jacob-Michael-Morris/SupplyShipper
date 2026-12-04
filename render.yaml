@@ -1,0 +1,35 @@
+# Render Blueprint: frontend and backend BOTH hosted on Render; Neon PostgreSQL externally.
+# Create a new Blueprint from the GitHub repository containing this file.
+services:
+  - type: web
+    name: supplyshipper-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: AUTO_SEED
+        value: "true"
+      - key: ALLOW_RESET
+        value: "false"
+  - type: web
+    name: supplyshipper-site
+    runtime: static
+    rootDir: frontend
+    buildCommand: node scripts/build.mjs
+    staticPublishPath: ./dist
+    envVars:
+      - key: PUBLIC_API_URL
+        sync: false
