@@ -1,4 +1,4 @@
-/* Shared SupplyShipper theme: applied before the stylesheet to avoid a light-theme flash. */
+/* Shared SupplyShipper theme. Applied before the stylesheet to avoid a light-theme flash (really irritating). */
 (() => {
   'use strict';
   const STORAGE_KEY = 'supplyshipper-theme';

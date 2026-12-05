@@ -1,5 +1,5 @@
 # SupplyShipper: Render frontend + API backed by an external Neon PostgreSQL database.
-# GitHub repo must contain this file at the root before creating the Render Blueprint.
+
 services:
   - type: web
     name: supplyshipper-api

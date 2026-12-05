@@ -1,4 +1,4 @@
-/** Browser-only QA mock. NO database or production auth; never deploy as a real API. */
+
 import {createServer} from 'node:http';
 import seed from '../backend/src/sample-data.json' with {type:'json'};
 let shipments=structuredClone(seed.shipments),items=structuredClone(seed.items);

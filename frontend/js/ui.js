@@ -1,4 +1,4 @@
-/** Rendering helpers; all user-supplied strings are escaped before entering HTML. */
+/** Rendering helpers - all user-supplied strings are escaped before entering HTML. */
 import { escapeHtml, statusClass, dateLabel } from './logic.js';
 
 export const icon = (name) => {

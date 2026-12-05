@@ -1,5 +1,5 @@
 /** Remote data store: records live in Neon PostgreSQL through the Express API.
- * Theme preference is separately stored by theme.js in browser localStorage.
+ * Theme preference(light or dark) is separately stored by theme.js in browser localStorage.
  */
 const SESSION_KEY='supplyshipper-demo-session';
 const endpoint=(window.SupplyShipperConfig?.apiBaseUrl ?? 'http://localhost:4180').replace(/\/$/,'');
